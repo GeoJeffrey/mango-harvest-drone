@@ -120,7 +120,7 @@ The train/test split groups files by **source photo**, because the dataset conta
 Validation accuracy swings between epochs (87–93 %) because the validation set is small. That's why the checkpoint is chosen on validation and the test set is scored only once.
 </details>
 
-**Does it transfer to what a drone sees?** I cut all 1,558 labelled mangoes out of the orchard photos (the ripeness model never saw them) and compared the classifier's confidence. No labels are needed for this check. On its own close-up test photos the classifier is unsure (confidence < 80 %) **7 %** of the time; on orchard crops, **31 %** of the time. That is measurable evidence of the domain gap. Accuracy on orchard crops needs labels; a labelling tool is included ([`scripts/orchard_crops.py`](scripts/orchard_crops.py)).
+**Does it transfer to what a drone sees?** I cut all 1,558 labelled mangoes out of the orchard photos (the ripeness model never saw them) and compared the classifier's confidence. No labels are needed for this check. On its own close-up test photos the classifier is unsure (confidence < 80 %) **7 %** of the time; on orchard crops, **31 %** of the time. That is measurable evidence of the domain gap ([`scripts/orchard_crops.py`](scripts/orchard_crops.py)).
 
 <img src="docs/figures/orchard_domain_shift.png" alt="Classifier confidence on close-up test photos vs orchard crops" width="560">
 
@@ -190,23 +190,20 @@ Turning the prototype into this package meant re-checking every claim. These are
 ## Limitations
 
 - **Small detection dataset:** 225 images, and 24 in the test set, so detection metrics carry wide error bars.
-- **Distance on real footage is not yet measured.** In simulation, fruit-size ranging beats MiDaS (8 % vs 52 % error), but it relies on the camera's true field of view and on how much real mangoes vary in size. The simulated fruit vary ±0.6 cm around the 7.5 cm the method assumes. A script to measure both on tape-measured photos is ready ([`eval_distance.py`](scripts/eval_distance.py)).
-- **Domain gap:** ripeness training photos are close-up and well lit, while drone crops are smaller, blurrier and occluded. The classifier is unsure on 31 % of orchard crops vs 7 % of close-ups; its accuracy there is not yet measured.
+- **Distance on real footage is not yet measured.** In simulation, fruit-size ranging beats MiDaS (8 % vs 52 % error), but it relies on the camera's true field of view and on how much real mangoes vary in size. The simulated fruit vary ±0.6 cm around the 7.5 cm the method assumes.
+- **Domain gap:** ripeness training photos are close-up and well lit, while drone crops are smaller, blurrier and occluded. The classifier is unsure on 31 % of orchard crops vs 7 % of close-ups, so its accuracy from a drone's viewpoint is likely below the 92.3 % measured on close-ups.
 - **Simulation is simplified.** The 3D scene has rendered textures and procedural leaves, with no motion blur, lighting changes or real branch geometry. The drone uses a kinematic motion model, not full aerodynamics.
 - **Branch ≠ stalk:** cut points come from a branch detector and are approximate.
 - **No field flights yet:** everything is validated on images, video and webcam.
 
-## Roadmap
+## Milestones
 
+- [x] Leak-free evaluation of detection and ripeness on held-out data
+- [x] Per-fruit tracking, target locking and safe harvest trigger
 - [x] PID visual servoing, compared with the original controller in closed-loop simulation
-- [x] Metric distance from known fruit size (implemented and simulated; real-photo evaluation script ready)
-- [x] Domain-gap check on orchard-scale crops (label-free); labelling tool for an accuracy measurement
-- [ ] Measure real distance error: ~15 tape-measured webcam photos → [`eval_distance.py`](scripts/eval_distance.py)
-- [ ] Label ~300 orchard crops → ripeness accuracy from a drone's viewpoint
-- [x] Closed-loop runs with real perception and ground-truth depth (MuJoCo 3D scene)
-- [ ] Optional: repeat in the Unreal orchard via AirSim (harness ready in [`run_episodes.py`](simulation/run_episodes.py); needs Unreal Engine 4.27)
-- [ ] Train a true stalk (peduncle) detector (needs labelled stalk images)
-- [ ] Real-hardware flights following the [flight-test plan](docs/FLIGHT_TEST_PLAN.md)
+- [x] Metric distance from known fruit size, now the default ranging method
+- [x] Domain-gap check on orchard-scale crops
+- [x] 3D closed-loop simulation with the real perception pipeline and exact ground truth
 
 ## Try it
 
