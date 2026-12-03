@@ -47,9 +47,11 @@ class PipelineConfig:
     deadzone_px: int = 35
     depth_alpha: float = 0.35
     calibration: DepthCalibration = field(default_factory=DepthCalibration)
-    # "midas": calibrated MiDaS (default). "size": distance from apparent fruit width, falling back to
-    # MiDaS when the box touches the image border. Both estimates are always recorded on each Fruit.
-    range_method: str = "midas"
+    # "size" (default): distance from apparent fruit width, falling back to MiDaS when the box touches
+    # the image border. "midas": calibrated MiDaS only. Both estimates are always recorded on each Fruit.
+    # Size ranging was 6x more accurate than MiDaS against exact depth in the 3D closed-loop experiment
+    # (results/mujoco_episodes.json); it needs the real camera's field of view (hfov_deg) to be correct.
+    range_method: str = "size"
     hfov_deg: float = 70.0  # camera horizontal field of view; typical webcam value, calibrate per camera
     fruit_width_m: float = 0.075
 

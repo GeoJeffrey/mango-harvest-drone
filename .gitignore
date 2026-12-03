@@ -12,6 +12,7 @@ data/mango_detection/
 data/ripeness/
 data/orchard_crops/
 data/distance_photos/
+data/sim_assets/
 weights/*.pt
 yolov8*.pt
 runs/

@@ -40,10 +40,12 @@ DT = 0.1
 
 
 def grab(client: airsim.MultirotorClient) -> tuple[np.ndarray, np.ndarray]:
-    rgb_resp, depth_resp = client.simGetImages([
-        airsim.ImageRequest(CAMERA, airsim.ImageType.Scene, False, False),
-        airsim.ImageRequest(CAMERA, airsim.ImageType.DepthPlanar, True, False),
-    ])
+    rgb_resp, depth_resp = client.simGetImages(
+        [
+            airsim.ImageRequest(CAMERA, airsim.ImageType.Scene, False, False),
+            airsim.ImageRequest(CAMERA, airsim.ImageType.DepthPlanar, True, False),
+        ]
+    )
     rgb = np.frombuffer(rgb_resp.image_data_uint8, np.uint8).reshape(rgb_resp.height, rgb_resp.width, 3)
     depth = airsim.list_to_2d_float_array(depth_resp.image_data_float, depth_resp.width, depth_resp.height)
     return rgb.copy(), depth
@@ -107,8 +109,9 @@ def main() -> None:
                 if res.target is not None:
                     tgt = res.target
                     gt = gt_distance_cm(depth, tgt.box, cfg.frame_size)
-                    frames.append({"episode": ep, "gt_cm": gt, "midas_cm": tgt.distance_midas_cm,
-                                   "size_cm": tgt.distance_size_cm})
+                    frames.append(
+                        {"episode": ep, "gt_cm": gt, "midas_cm": tgt.distance_midas_cm, "size_cm": tgt.distance_size_cm}
+                    )
                     obs = Observation(tgt.box, tgt.distance_cm / 100, cfg.frame_size)
                 unseen = 0.0 if obs else unseen + DT
                 if unseen > 2.0:
@@ -124,7 +127,10 @@ def main() -> None:
                     break
                 # AirSim body frame: +y right, +z down, yaw rate in deg/s (positive = clockwise).
                 client.moveByVelocityBodyFrameAsync(
-                    cmd.vx, 0.0, -cmd.vz, DT,
+                    cmd.vx,
+                    0.0,
+                    -cmd.vz,
+                    DT,
                     yaw_mode=airsim.YawMode(is_rate=True, yaw_or_rate=-math.degrees(cmd.yaw_rate)),
                 ).join()
             episodes.append({"episode": ep, "outcome": outcome, "time_s": time.time() - t0})
@@ -140,8 +146,11 @@ def main() -> None:
         if not len(pairs):
             return {}
         e = pairs[:, 1] - pairs[:, 0]
-        return {"n_frames": len(pairs), "mae_cm": float(np.abs(e).mean()),
-                "median_abs_rel_error": float(np.median(np.abs(e) / pairs[:, 0]))}
+        return {
+            "n_frames": len(pairs),
+            "mae_cm": float(np.abs(e).mean()),
+            "median_abs_rel_error": float(np.median(np.abs(e) / pairs[:, 0])),
+        }
 
     outcomes = [e["outcome"] for e in episodes]
     result = {

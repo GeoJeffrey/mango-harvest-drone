@@ -1,0 +1,1111 @@
+{
+  "settings": {
+    "episodes": 40,
+    "max_time": 40.0,
+    "seed": 7,
+    "quick": false,
+    "asset_dir": "data/sim_assets"
+  },
+  "results": {
+    "rule-based | midas": {
+      "summary": {
+        "episodes": 40,
+        "success_rate": 0.175,
+        "outcomes": {
+          "success": 0.175,
+          "wrong_fruit": 0.225,
+          "false_trigger": 0.4,
+          "collision": 0.175,
+          "lost": 0.025,
+          "timeout": 0.0
+        },
+        "ripe_target_precision_at_trigger": 0.71875,
+        "frames_target_is_ripe_fruit": 0.8498263888888888,
+        "median_time_to_success_s": 4.6,
+        "distance_error": {
+          "midas": {
+            "n_frames": 1152,
+            "mae_cm": 56.14383354924236,
+            "median_abs_rel_error": 0.5591289601854461,
+            "bias_cm": -49.259536146162525,
+            "within_20pct": 0.1640625
+          },
+          "size": {
+            "n_frames": 1147,
+            "mae_cm": 9.15908092296649,
+            "median_abs_rel_error": 0.07321974692076731,
+            "bias_cm": 1.5964936106347816,
+            "within_20pct": 0.8692240627724499
+          }
+        }
+      },
+      "episodes": [
+        {
+          "outcome": "false_trigger",
+          "time_s": 4.3,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 2.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 0.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 4.4,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 3.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 5.2,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 1.1,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 5.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 2.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 2.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 2.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 3.2,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 1.2,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 4.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 0.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "lost",
+          "time_s": 11.4,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 4.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 6.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 1.1,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 0.8,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 1.3,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 3.8,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 1.8,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 4.8,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 5.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 2.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 4.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 3.1,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 0.7,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 4.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 0.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 1.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 4.8,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 0.2,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 6.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 0.2,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 3.3,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 5.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 3.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 5.1,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        }
+      ]
+    },
+    "PID | midas": {
+      "summary": {
+        "episodes": 40,
+        "success_rate": 0.125,
+        "outcomes": {
+          "success": 0.125,
+          "wrong_fruit": 0.175,
+          "false_trigger": 0.5,
+          "collision": 0.05,
+          "lost": 0.125,
+          "timeout": 0.025
+        },
+        "ripe_target_precision_at_trigger": 0.78125,
+        "frames_target_is_ripe_fruit": 0.8261523046092184,
+        "median_time_to_success_s": 6.9,
+        "distance_error": {
+          "midas": {
+            "n_frames": 1996,
+            "mae_cm": 68.52239676799417,
+            "median_abs_rel_error": 0.6500380721520254,
+            "bias_cm": -58.445445982557075,
+            "within_20pct": 0.09619238476953908
+          },
+          "size": {
+            "n_frames": 1968,
+            "mae_cm": 9.64411182701816,
+            "median_abs_rel_error": 0.06470096577016234,
+            "bias_cm": -2.3666472075137865,
+            "within_20pct": 0.9115853658536586
+          }
+        }
+      },
+      "episodes": [
+        {
+          "outcome": "false_trigger",
+          "time_s": 3.1,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "lost",
+          "time_s": 12.2,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 0.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 0.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "lost",
+          "time_s": 39.3,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 3.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "timeout",
+          "time_s": 40.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 3.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 1.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 6.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 8.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 1.7,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 3.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 16.8,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 2.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 3.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 1.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 9.2,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 7.7,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 10.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 6.7,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 8.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 4.8,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "lost",
+          "time_s": 35.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 4.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 9.4,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 16.8,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 7.2,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 3.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 3.8,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "lost",
+          "time_s": 9.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 2.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "lost",
+          "time_s": 27.1,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 5.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 5.3,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 15.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 1.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 6.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "false_trigger",
+          "time_s": 1.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 1.7,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        }
+      ]
+    },
+    "rule-based | size": {
+      "summary": {
+        "episodes": 40,
+        "success_rate": 0.45,
+        "outcomes": {
+          "success": 0.45,
+          "wrong_fruit": 0.1,
+          "false_trigger": 0.0,
+          "collision": 0.3,
+          "lost": 0.15,
+          "timeout": 0.0
+        },
+        "ripe_target_precision_at_trigger": 0.8181818181818182,
+        "frames_target_is_ripe_fruit": 0.7955414012738854,
+        "median_time_to_success_s": 5.65,
+        "distance_error": {
+          "midas": {
+            "n_frames": 1570,
+            "mae_cm": 36.77237443856355,
+            "median_abs_rel_error": 0.48419853797451784,
+            "bias_cm": -18.040844911115823,
+            "within_20pct": 0.2
+          },
+          "size": {
+            "n_frames": 1475,
+            "mae_cm": 8.23240985880944,
+            "median_abs_rel_error": 0.08898747766567627,
+            "bias_cm": -2.761713750047286,
+            "within_20pct": 0.8223728813559322
+          }
+        }
+      },
+      "episodes": [
+        {
+          "outcome": "success",
+          "time_s": 6.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 5.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 6.2,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 4.3,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "lost",
+          "time_s": 7.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 5.3,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 5.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 6.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 6.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 6.7,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 3.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 6.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 6.1,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 4.3,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 2.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 4.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 5.8,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 7.1,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 5.4,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 4.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "lost",
+          "time_s": 12.2,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 5.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 9.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 4.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "lost",
+          "time_s": 8.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 4.7,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 4.8,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "lost",
+          "time_s": 8.2,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 4.3,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 4.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 4.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 7.4,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 4.8,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "lost",
+          "time_s": 11.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 4.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 5.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 7.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 4.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 5.2,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "lost",
+          "time_s": 9.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        }
+      ]
+    },
+    "PID | size": {
+      "summary": {
+        "episodes": 40,
+        "success_rate": 0.85,
+        "outcomes": {
+          "success": 0.85,
+          "wrong_fruit": 0.075,
+          "false_trigger": 0.0,
+          "collision": 0.025,
+          "lost": 0.0,
+          "timeout": 0.05
+        },
+        "ripe_target_precision_at_trigger": 0.918918918918919,
+        "frames_target_is_ripe_fruit": 0.8574144486692015,
+        "median_time_to_success_s": 10.95,
+        "distance_error": {
+          "midas": {
+            "n_frames": 3156,
+            "mae_cm": 36.49629784604697,
+            "median_abs_rel_error": 0.42414092572447826,
+            "bias_cm": -23.009361566946023,
+            "within_20pct": 0.24714828897338403
+          },
+          "size": {
+            "n_frames": 3083,
+            "mae_cm": 8.165295172200175,
+            "median_abs_rel_error": 0.08589111793238105,
+            "bias_cm": -0.2434859070301186,
+            "within_20pct": 0.8361985079468051
+          }
+        }
+      },
+      "episodes": [
+        {
+          "outcome": "success",
+          "time_s": 13.8,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 14.2,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 8.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 19.7,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 31.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 12.1,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 15.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 13.4,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "timeout",
+          "time_s": 40.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 4.4,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 8.7,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 8.8,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 9.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 7.8,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 6.7,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 16.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "collision",
+          "time_s": 7.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 7.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 6.7,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 6.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 9.4,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 12.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 19.3,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 10.8,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "timeout",
+          "time_s": 40.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 17.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 7.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 18.2,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 4.3,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 11.6,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 11.1,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 12.8,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 4.4,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 6.5,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 14.4,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 5.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 39.2,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 9.9,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "success",
+          "time_s": 12.8,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        },
+        {
+          "outcome": "wrong_fruit",
+          "time_s": 4.0,
+          "n_fruit": 6,
+          "n_ripe_fruit": 3
+        }
+      ]
+    }
+  }
+}

@@ -4,7 +4,7 @@
 
 Writes to docs/figures/:
   pipeline_gallery.gif   pipeline HUD on held-out test images
-  approach_sim.gif       synthetic camera push-in on one test image, guidance updating per frame
+  (approach_sim(): optional synthetic zoom GIF, superseded by simulation/run_mujoco_episodes.py)
   detection_grid.jpg     detector predictions vs. ground truth on held-out test images
   depth_examples.jpg     MiDaS depth maps
   training_curves.png    ripeness training loss and validation balanced accuracy
@@ -208,7 +208,6 @@ def main() -> None:
     device = "cuda" if torch.cuda.is_available() else "cpu"
     pipe = HarvestPipeline(PipelineConfig(device=device))
     gallery(pipe)
-    approach(pipe)
     detection_grid(pipe)
     depth_examples(pipe)
     training_curves()

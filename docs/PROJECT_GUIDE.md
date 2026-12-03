@@ -58,7 +58,18 @@ To compare the two controllers I wrote a small **simulator**: a virtual camera, 
 
 Over 500 random approaches with realistic noise, the original controller reached the fruit 67 % of the time and **flew into it 23 % of the time**. The PID controller succeeded 94 % of the time with almost no collisions. To keep this honest, the PID settings were tuned on one set of random scenarios and scored on a different set.
 
-The simulator models geometry and noise, not physics or leaves, so it's a first filter, not a replacement for AirSim or real flights.
+That simulator only *pretends* to see, using a noise model. So I built a second one that really does.
+
+### The full test: a 3D tree with the real "eyes" in the loop
+
+Using **MuJoCo**, a free 3D simulator, I built a mango tree with a trunk, branches, leaves and six mangoes. The mangoes are painted with photos the ripeness model has never seen, so I know which are truly ripe. Every camera frame goes through the *real* detector, ripeness classifier and controller, exactly as on a drone. The simulator also knows the exact distance to every pixel and which object each pixel belongs to, so every decision can be checked.
+
+Two results changed the design:
+
+1. **MiDaS distance failed badly:** a median error of 52 %, always thinking fruit were closer than they were. The drone kept declaring "ready" while still far away, and with MiDaS *neither* controller worked (12–18 % success).
+2. **Fruit-size distance worked:** 8 % error. With it, the PID controller succeeded in **85 %** of approaches, and **92 %** of its harvest calls were on truly ripe fruit. The rule-based controller managed 45 %, crashing into the fruit in 30 % of runs.
+
+So fruit-size distance is now the default. The lesson: the control problem couldn't be solved until the sensing problem was, and only a test with real perception in the loop could show that.
 
 ## The most important lesson: honest evaluation
 
@@ -105,5 +116,6 @@ The ripeness model learned from close-up, well-lit fruit photos. A drone sees sm
 | target locking | [`src/mango_harvest/targeting.py`](../src/mango_harvest/targeting.py) |
 | depth calibration | [`src/mango_harvest/depth.py`](../src/mango_harvest/depth.py) |
 | the PID and rule-based controllers | [`src/mango_harvest/control.py`](../src/mango_harvest/control.py) |
-| the closed-loop simulator | [`src/mango_harvest/sim.py`](../src/mango_harvest/sim.py) |
+| the fast closed-loop simulator | [`src/mango_harvest/sim.py`](../src/mango_harvest/sim.py) |
+| the 3D tree scene and experiment | [`simulation/mujoco_orchard.py`](../simulation/mujoco_orchard.py), [`simulation/run_mujoco_episodes.py`](../simulation/run_mujoco_episodes.py) |
 | tests describing expected behaviour | [`tests/`](../tests/) |

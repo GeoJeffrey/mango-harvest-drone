@@ -1,7 +1,7 @@
 """Run the perception pipeline on AirSim camera frames (work in progress, not yet validated).
 
-    python simulation/airsim_source.py          # perception only
-    python simulation/airsim_source.py --fly    # closed-loop approach with velocity commands
+python simulation/airsim_source.py          # perception only
+python simulation/airsim_source.py --fly    # closed-loop approach with velocity commands
 """
 
 from __future__ import annotations

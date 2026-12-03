@@ -1,6 +1,26 @@
-# Simulation: AirSim + Unreal Engine 4.27
+# Simulation
 
-Status: **in progress.** The orchard environment is built and the drone flies in it. Closed-loop runs of the perception pipeline are not complete yet.
+Two kinds of simulation live here.
+
+## 1. MuJoCo 3D scene: closed loop with the real perception pipeline (results in the main README)
+
+[`mujoco_orchard.py`](mujoco_orchard.py) builds a procedural mango tree: trunk, branches, ~250 leaves, an orchard backdrop, and six mangoes textured with photos from the **held-out ripeness test split**, half ripe and half not. MuJoCo renders the drone camera (640×480, 70° horizontal FOV) together with **exact depth** and **per-pixel object identity**.
+
+[`run_mujoco_episodes.py`](run_mujoco_episodes.py) flies the approach. Every frame goes through the real YOLOv8 → ResNet34 → distance → tracker → target lock → controller stack, and the drone moves with response lag and wind gusts. It logs distance error against exact depth, ripe-target precision, and the outcome of each run.
+
+```bash
+pip install -e ".[ml,sim3d]"
+python simulation/run_mujoco_episodes.py --episodes 40      # 4 configurations x 40 runs, ~30 min (GPU)
+python simulation/plot_mujoco.py scene && python simulation/plot_mujoco.py results
+```
+
+Results: [`results/mujoco_episodes.json`](../results/mujoco_episodes.json). With PID + fruit-size distance, 85 % of approaches succeed and 92 % of harvest calls are on ripe fruit. MiDaS distance is off by a median 52 %.
+
+**Simplifications:** rendered textures rather than photos, procedural leaves, no motion blur or lighting changes, kinematic drone motion.
+
+## 2. AirSim + Unreal Engine 4.27 (optional, not yet run)
+
+The original Unreal orchard. Its mangoes are part of one merged tree mesh, so it can't give per-fruit ripeness ground truth; the MuJoCo scene above was built for that reason.
 
 ## Environment
 
@@ -34,7 +54,7 @@ python simulation/run_episodes.py --trees simulation/trees.json --episodes 50 --
 python simulation/run_episodes.py --trees simulation/trees.json --episodes 50 --controller rule
 ```
 
-> **Not yet run.** Unreal Engine 4.27 has to be reinstalled on the development machine first. Until then, the controller comparison comes from the lightweight simulator in [`src/mango_harvest/sim.py`](../src/mango_harvest/sim.py), which models camera geometry, drone response and measured detector noise, but not rendering or physics.
+> **Not yet run.** Unreal Engine 4.27 has to be reinstalled on the development machine first.
 
 ## What to measure
 
