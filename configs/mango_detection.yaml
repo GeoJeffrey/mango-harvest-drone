@@ -1,0 +1,9 @@
+# YOLO dataset config. Run commands from the repo root: Ultralytics resolves
+# a relative `path` against the current working directory.
+path: data/mango_detection
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 1
+names: ["mango"]

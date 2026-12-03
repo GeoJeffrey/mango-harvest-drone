@@ -1,0 +1,20 @@
+device: cuda
+{'train': 2248, 'val': 482, 'test': 481}
+epoch  1  loss 0.3592  val_bal_acc 0.8894  * saved
+epoch  2  loss 0.2288  val_bal_acc 0.9010  * saved
+epoch  3  loss 0.1983  val_bal_acc 0.8899
+epoch  4  loss 0.1968  val_bal_acc 0.9066  * saved
+epoch  5  loss 0.1665  val_bal_acc 0.9189  * saved
+epoch  6  loss 0.1392  val_bal_acc 0.9359  * saved
+epoch  7  loss 0.1416  val_bal_acc 0.8776
+epoch  8  loss 0.1068  val_bal_acc 0.8828
+epoch  9  loss 0.1423  val_bal_acc 0.9292
+epoch 10  loss 0.1049  val_bal_acc 0.9002
+epoch 11  loss 0.0953  val_bal_acc 0.8998
+epoch 12  loss 0.0898  val_bal_acc 0.8979
+epoch 13  loss 0.0869  val_bal_acc 0.9139
+epoch 14  loss 0.1006  val_bal_acc 0.9136
+epoch 15  loss 0.0649  val_bal_acc 0.8925
+
+TEST  acc 0.9210  balanced 0.9257
+confusion (rows=true ('not_ripe', 'ripe')): [[167, 10], [28, 276]]

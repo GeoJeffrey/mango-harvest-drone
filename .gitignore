@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Data and model artefacts (see README "Data" and "Pretrained weights")
+data/mango_detection/
+data/ripeness/
+weights/*.pt
+yolov8*.pt
+runs/
+*.cache
+
+# Outputs
+*.mp4
+calib/
+stereo_params.npz
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

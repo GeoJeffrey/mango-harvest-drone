@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mango-harvest"
+version = "0.2.0"
+description = "Perception pipeline for an autonomous mango-harvesting drone: YOLOv8 detection, ResNet34 ripeness, MiDaS depth."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+ml = [
+    "torch>=2.1",
+    "torchvision>=0.16",
+    "ultralytics>=8.1",
+    "opencv-python>=4.8",
+    "pillow>=10",
+    "timm>=0.9",          # required by MiDaS via torch.hub
+    "scikit-learn>=1.3",
+    "matplotlib>=3.7",
+]
+pluto = ["plutocontrol"]
+airsim = ["airsim"]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["mango_harvest", "pluto_link"]

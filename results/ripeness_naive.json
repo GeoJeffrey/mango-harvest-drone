@@ -1,0 +1,126 @@
+{
+  "split_file": "ripeness_naive.csv",
+  "hyperparameters": {
+    "epochs": 15,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "seed": 42
+  },
+  "sizes": {
+    "train": 2248,
+    "val": 482,
+    "test": 481
+  },
+  "best_val_balanced_accuracy": 0.9358618134667036,
+  "test": {
+    "accuracy": 0.920997920997921,
+    "balanced_accuracy": 0.9256987808504311,
+    "per_class": {
+      "not_ripe": {
+        "precision": 0.8564102564102564,
+        "recall": 0.943502824858757,
+        "f1": 0.8978494623655914,
+        "support": 177
+      },
+      "ripe": {
+        "precision": 0.965034965034965,
+        "recall": 0.9078947368421053,
+        "f1": 0.9355932203389831,
+        "support": 304
+      }
+    },
+    "confusion_matrix": [
+      [
+        167,
+        10
+      ],
+      [
+        28,
+        276
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "not_ripe",
+      "ripe"
+    ]
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.35921687227126964,
+      "val_balanced_accuracy": 0.8894044642030194
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.228824336121515,
+      "val_balanced_accuracy": 0.9009539686950079
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.19826574989485146,
+      "val_balanced_accuracy": 0.8899323886264703
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.19677303405312882,
+      "val_balanced_accuracy": 0.9066036862091321
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.16654063681690717,
+      "val_balanced_accuracy": 0.9189126609243308
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.13921894027032886,
+      "val_balanced_accuracy": 0.9358618134667036
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.1415869426711386,
+      "val_balanced_accuracy": 0.8776234139112717
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.10679281444630165,
+      "val_balanced_accuracy": 0.8828193016578679
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.14232380022675967,
+      "val_balanced_accuracy": 0.9292025562656293
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.10486485563828428,
+      "val_balanced_accuracy": 0.9002222839677689
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.09525843852885678,
+      "val_balanced_accuracy": 0.8997684542002409
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.0897526948636537,
+      "val_balanced_accuracy": 0.8978512549782347
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.086875568770429,
+      "val_balanced_accuracy": 0.9138927479855515
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.10059639413797983,
+      "val_balanced_accuracy": 0.9136148930258405
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.06491631416610552,
+      "val_balanced_accuracy": 0.8924793924238215
+    }
+  ],
+  "train_seconds": 483.1,
+  "device": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}
