@@ -66,10 +66,7 @@ def match_stem(fruit: Box, stems: list[Box], above_px: int = 50, below_px: int =
     candidates = [
         s
         for s in stems
-        if s.x1 < fruit.x2
-        and s.x2 > fruit.x1
-        and s.y2 >= fruit.y1 - above_px
-        and s.y1 <= fruit.y1 + below_px
+        if s.x1 < fruit.x2 and s.x2 > fruit.x1 and s.y2 >= fruit.y1 - above_px and s.y1 <= fruit.y1 + below_px
     ]
     if not candidates:
         return None

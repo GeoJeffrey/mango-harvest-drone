@@ -25,7 +25,18 @@ python simulation/airsim_source.py            # perception only, drone hovers
 python simulation/airsim_source.py --fly      # closed-loop approach
 ```
 
-## What to measure next
+## Closed-loop experiments with ground truth
+
+[`run_episodes.py`](run_episodes.py) is the full experiment harness. It teleports the drone to random poses in front of the trees listed in a JSON file (see [`trees.example.json`](trees.example.json)) and flies the approach with the rule-based or PID controller. On every frame it logs the MiDaS and fruit-size distance estimates against **ground truth** read from AirSim's `DepthPlanar` image inside the target box.
+
+```bash
+python simulation/run_episodes.py --trees simulation/trees.json --episodes 50 --controller pid
+python simulation/run_episodes.py --trees simulation/trees.json --episodes 50 --controller rule
+```
+
+> **Not yet run.** Unreal Engine 4.27 has to be reinstalled on the development machine first. Until then, the controller comparison comes from the lightweight simulator in [`src/mango_harvest/sim.py`](../src/mango_harvest/sim.py), which models camera geometry, drone response and measured detector noise, but not rendering or physics.
+
+## What to measure
 
 | Metric | Definition |
 |---|---|

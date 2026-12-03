@@ -1,6 +1,6 @@
 """Build the README results figure from results/*.json.
 
-    python scripts/make_figures.py
+python scripts/make_figures.py
 """
 
 from __future__ import annotations
@@ -25,8 +25,16 @@ def main() -> None:
     grouped = json.loads(Path("results/ripeness_grouped.json").read_text())["test"]
     naive = json.loads(Path("results/ripeness_naive.json").read_text())["test"]
 
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "text.color": INK,
-                         "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})
+    plt.rcParams.update(
+        {
+            "font.family": "DejaVu Sans",
+            "font.size": 10,
+            "text.color": INK,
+            "axes.labelcolor": INK2,
+            "xtick.color": INK2,
+            "ytick.color": INK2,
+        }
+    )
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 3.8), gridspec_kw={"width_ratios": [1.5, 1]})
 
     # (a) Same architecture, three evaluation protocols.
@@ -59,8 +67,9 @@ def main() -> None:
     for i in range(2):
         for j in range(2):
             v = cm[i, j]
-            ax2.text(j, i, str(v), ha="center", va="center", fontsize=13,
-                     color="#ffffff" if v > cm.max() * 0.55 else INK)
+            ax2.text(
+                j, i, str(v), ha="center", va="center", fontsize=13, color="#ffffff" if v > cm.max() * 0.55 else INK
+            )
     ax2.set_xticks([0, 1], labels)
     ax2.set_yticks([0, 1], labels)
     ax2.set_xlabel("Predicted")

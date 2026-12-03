@@ -56,8 +56,7 @@ def main() -> None:
         for f in res.fruits:
             state = "?" if f.is_ripe is None else ("ripe" if f.is_ripe else "not ripe")
             print(
-                f"fruit {f.track_id}: {state} ({f.ripeness_conf:.0%}), "
-                f"~{f.distance_cm:.0f} cm, box={f.box.as_tuple()}"
+                f"fruit {f.track_id}: {state} ({f.ripeness_conf:.0%}), ~{f.distance_cm:.0f} cm, box={f.box.as_tuple()}"
             )
         if res.guidance:
             print("guidance:", res.guidance.describe())

@@ -1,0 +1,17 @@
+{
+  "split": "test",
+  "conf": 0.45,
+  "ground_truth_fruit": 251,
+  "matched_iou50": 173,
+  "per_fruit_miss_rate": 0.31075697211155373,
+  "centre_error_std_frac_of_box": 0.06219897110436682,
+  "centre_error_mean_frac_of_box": [
+    -0.007088266827396047,
+    0.01335414583896259
+  ],
+  "log_width_error_std": 0.1373993546028541,
+  "log_height_error_std": 0.13615665555765194,
+  "log_width_error_mean": 0.0030732131496527208,
+  "median_true_box_width_px": 33.0,
+  "note": "Matched = best prediction with IoU >= 0.5. Fractions are relative to the true box size."
+}

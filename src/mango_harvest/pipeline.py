@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from .depth import DepthCalibration, MidasDepthEstimator, roi_depth_value
+from .depth import DepthCalibration, MidasDepthEstimator, SizeRanging, roi_depth_value
 from .geometry import Box, match_stem
 from .guidance import Guidance, compute_guidance
 from .ripeness import RipenessClassifier
@@ -22,6 +22,8 @@ class Fruit:
     ripeness_conf: float
     distance_cm: float
     stem: Box | None = None
+    distance_midas_cm: float | None = None
+    distance_size_cm: float | None = None
 
 
 @dataclass
@@ -45,6 +47,11 @@ class PipelineConfig:
     deadzone_px: int = 35
     depth_alpha: float = 0.35
     calibration: DepthCalibration = field(default_factory=DepthCalibration)
+    # "midas": calibrated MiDaS (default). "size": distance from apparent fruit width, falling back to
+    # MiDaS when the box touches the image border. Both estimates are always recorded on each Fruit.
+    range_method: str = "midas"
+    hfov_deg: float = 70.0  # camera horizontal field of view; typical webcam value, calibrate per camera
+    fruit_width_m: float = 0.075
 
 
 class HarvestPipeline:
@@ -58,6 +65,9 @@ class HarvestPipeline:
         self.depth = MidasDepthEstimator(device=cfg.device)
         self.tracker = DepthTracker(alpha=cfg.depth_alpha)
         self.locked_track: int | None = None
+        if cfg.range_method not in ("midas", "size"):
+            raise ValueError(f"unknown range_method {cfg.range_method!r}")
+        self.size_ranging = SizeRanging.from_fov(cfg.frame_size[0], cfg.hfov_deg, cfg.fruit_width_m)
 
     def reset(self) -> None:
         """Forget tracks and the target lock (call between unrelated images or flights)."""
@@ -86,14 +96,22 @@ class HarvestPipeline:
         for (box, _), (track_id, smoothed) in zip(raw, tracked, strict=True):
             crop = frame_bgr[box.y1 : box.y2, box.x1 : box.x2]
             is_ripe, conf = self.ripeness.predict(crop)
+            midas_cm = self.cfg.calibration.to_cm(smoothed)
+            size_m = None
+            if not self.size_ranging.box_touches_border(box.as_tuple(), self.cfg.frame_size):
+                size_m = self.size_ranging.distance_m(box.width)
+            size_cm = None if size_m is None else size_m * 100
+            use_size = self.cfg.range_method == "size" and size_cm is not None
             fruits.append(
                 Fruit(
                     box=box,
                     track_id=track_id,
                     is_ripe=is_ripe,
                     ripeness_conf=conf,
-                    distance_cm=self.cfg.calibration.to_cm(smoothed),
+                    distance_cm=size_cm if use_size else midas_cm,
                     stem=match_stem(box, stems) if is_ripe else None,
+                    distance_midas_cm=midas_cm,
+                    distance_size_cm=size_cm,
                 )
             )
 

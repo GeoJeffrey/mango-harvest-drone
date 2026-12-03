@@ -10,6 +10,8 @@ venv/
 # Data and model artefacts (see README "Data" and "Pretrained weights")
 data/mango_detection/
 data/ripeness/
+data/orchard_crops/
+data/distance_photos/
 weights/*.pt
 yolov8*.pt
 runs/

@@ -1,0 +1,9 @@
+tuned PID gains {'kp_yaw': 4.0, 'kp_z': 6.0, 'ki_z': 0.2, 'kp_x': 0.8} (tuning success 0.96)  [112s]
+rule-based | perfect   success 0.932  {'success': 0.932, 'false_trigger': 0.0, 'collision': 0.016, 'lost': 0.052, 'timeout': 0.0}  t=11.699999999999974
+PID | perfect          success 0.998  {'success': 0.998, 'false_trigger': 0.0, 'collision': 0.002, 'lost': 0.0, 'timeout': 0.0}  t=11.499999999999975
+rule-based | midas     success 0.670  {'success': 0.67, 'false_trigger': 0.06, 'collision': 0.228, 'lost': 0.042, 'timeout': 0.0}  t=11.299999999999976
+PID | midas            success 0.938  {'success': 0.938, 'false_trigger': 0.044, 'collision': 0.006, 'lost': 0.012, 'timeout': 0.0}  t=11.999999999999973
+rule-based | size      success 0.786  {'success': 0.786, 'false_trigger': 0.03, 'collision': 0.124, 'lost': 0.06, 'timeout': 0.0}  t=11.999999999999973
+PID | size             success 0.988  {'success': 0.988, 'false_trigger': 0.006, 'collision': 0.006, 'lost': 0.0, 'timeout': 0.0}  t=11.699999999999974
+done in 129s
+wrote docs\figures\control_results.png

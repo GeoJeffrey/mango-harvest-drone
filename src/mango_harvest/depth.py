@@ -43,6 +43,38 @@ class DepthCalibration:
         return float(np.clip(cm, self.min_cm, self.max_cm))
 
 
+@dataclass(frozen=True)
+class SizeRanging:
+    """Metric distance from the apparent size of a fruit of roughly known width (pinhole model).
+
+        distance = focal_px * fruit_width_m / box_width_px
+
+    Unlike MiDaS this gives absolute scale from a single box and does not depend on the rest of
+    the scene. Its error comes from fruit-to-fruit size variation (mangoes are ~6-10 cm wide)
+    and from box-size noise. Hanging mangoes are taller than wide, so the box *width* is used.
+    """
+
+    focal_px: float
+    fruit_width_m: float = 0.075
+    min_box_px: int = 4
+
+    @classmethod
+    def from_fov(cls, image_width_px: int, hfov_deg: float, fruit_width_m: float = 0.075) -> SizeRanging:
+        focal = (image_width_px / 2) / np.tan(np.radians(hfov_deg) / 2)
+        return cls(focal_px=float(focal), fruit_width_m=fruit_width_m)
+
+    def distance_m(self, box_width_px: float) -> float | None:
+        if box_width_px < self.min_box_px:
+            return None
+        return self.focal_px * self.fruit_width_m / box_width_px
+
+    def box_touches_border(self, box: tuple[int, int, int, int], frame_size: tuple[int, int], margin: int = 2) -> bool:
+        """A box cut off by the image edge under-states the fruit width, so size ranging is unreliable."""
+        x1, y1, x2, y2 = box
+        w, h = frame_size
+        return x1 <= margin or y1 <= margin or x2 >= w - 1 - margin or y2 >= h - 1 - margin
+
+
 def roi_depth_value(depth_norm: np.ndarray, box: tuple[int, int, int, int]) -> float | None:
     """Median normalised depth inside a box, or None if the box is empty.
 
@@ -66,9 +98,7 @@ class MidasDepthEstimator:
         self.model = torch.hub.load("intel-isl/MiDaS", model_type, trust_repo=True)
         self.model.to(self.device).eval()
         transforms = torch.hub.load("intel-isl/MiDaS", "transforms", trust_repo=True)
-        self.transform = (
-            transforms.small_transform if model_type == "MiDaS_small" else transforms.dpt_transform
-        )
+        self.transform = transforms.small_transform if model_type == "MiDaS_small" else transforms.dpt_transform
 
     def __call__(self, image_rgb: np.ndarray) -> np.ndarray:
         """Return an HxW float32 map in [0, 1], where 1 is the closest point in the frame."""

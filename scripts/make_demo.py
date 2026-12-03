@@ -1,6 +1,6 @@
 """Render the README demo: input | pipeline HUD | MiDaS depth, side by side.
 
-    python scripts/make_demo.py --image data/mango_detection/test/images/mango_167.jpg --out docs/figures/demo.jpg
+python scripts/make_demo.py --image data/mango_detection/test/images/mango_167.jpg --out docs/figures/demo.jpg
 """
 
 from __future__ import annotations

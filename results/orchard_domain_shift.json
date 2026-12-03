@@ -1,0 +1,17 @@
+{
+  "n_test_closeups": 467,
+  "n_orchard_crops": 1558,
+  "mean_confidence": {
+    "closeup_test": 0.9565666317939758,
+    "orchard_crops": 0.8546206951141357
+  },
+  "share_confidence_below_0.8": {
+    "closeup_test": 0.06852248394004283,
+    "orchard_crops": 0.31450577663671375
+  },
+  "predicted_ripe_share": {
+    "closeup_test": 0.6702355460385439,
+    "orchard_crops": 0.5089858793324775
+  },
+  "note": "Label-free domain-shift indicators. Lower confidence on orchard crops suggests the close-up training photos don't fully represent what a drone sees. Accuracy needs labels (see `label`)."
+}

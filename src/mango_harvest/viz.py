@@ -24,8 +24,15 @@ def draw_hud(frame: np.ndarray, res: FrameResult, fps: float | None = None) -> n
         label = "?" if f.is_ripe is None else ("RIPE" if f.is_ripe else "NOT RIPE")
         b = f.box
         cv2.rectangle(out, (b.x1, b.y1), (b.x2, b.y2), color, 2)
-        cv2.putText(out, f"{label} {f.ripeness_conf:.0%} | {f.distance_cm:.0f}cm",
-                    (b.x1, max(18, b.y1 - 8)), FONT, 0.5, color, 2)
+        cv2.putText(
+            out,
+            f"{label} {f.ripeness_conf:.0%} | {f.distance_cm:.0f}cm",
+            (b.x1, max(18, b.y1 - 8)),
+            FONT,
+            0.5,
+            color,
+            2,
+        )
         if f.stem is not None:
             cut = f.stem.center
             cv2.circle(out, cut, 6, YELLOW, -1)
@@ -38,8 +45,15 @@ def draw_hud(frame: np.ndarray, res: FrameResult, fps: float | None = None) -> n
         cv2.rectangle(out, (10, h - 60), (w - 10, h - 10), (0, 0, 0), -1)
         g = res.guidance
         cv2.putText(out, f"NAV: {g.describe()}", (20, h - 36), FONT, 0.52, YELLOW, 2)
-        cv2.putText(out, f"dX={g.dx}px  dY={g.dy}px  dist={g.distance_cm:.0f}cm  track={res.target.track_id}",
-                    (20, h - 18), FONT, 0.45, (210, 210, 210), 1)
+        cv2.putText(
+            out,
+            f"dX={g.dx}px  dY={g.dy}px  dist={g.distance_cm:.0f}cm  track={res.target.track_id}",
+            (20, h - 18),
+            FONT,
+            0.45,
+            (210, 210, 210),
+            1,
+        )
         if g.ready_to_cut:
             cv2.rectangle(out, (10, 10), (300, 52), (0, 0, 200), -1)
             cv2.putText(out, "READY TO HARVEST", (22, 40), FONT, 0.75, (255, 255, 255), 2)
