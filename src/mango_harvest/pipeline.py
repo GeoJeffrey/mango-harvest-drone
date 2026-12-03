@@ -10,6 +10,7 @@ from .depth import DepthCalibration, MidasDepthEstimator, roi_depth_value
 from .geometry import Box, match_stem
 from .guidance import Guidance, compute_guidance
 from .ripeness import RipenessClassifier
+from .targeting import select_target
 from .tracking import DepthTracker
 
 
@@ -56,6 +57,12 @@ class HarvestPipeline:
         self.ripeness = RipenessClassifier(cfg.ripeness_weights, device=cfg.device)
         self.depth = MidasDepthEstimator(device=cfg.device)
         self.tracker = DepthTracker(alpha=cfg.depth_alpha)
+        self.locked_track: int | None = None
+
+    def reset(self) -> None:
+        """Forget tracks and the target lock (call between unrelated images or flights)."""
+        self.tracker = DepthTracker(alpha=self.cfg.depth_alpha)
+        self.locked_track = None
 
     def _detect(self, model, frame: np.ndarray) -> list[Box]:
         w, h = self.cfg.frame_size
@@ -91,10 +98,10 @@ class HarvestPipeline:
             )
 
         result = FrameResult(fruits=fruits, stems=stems, depth=depth)
-        ripe = [f for f in fruits if f.is_ripe]
-        if ripe:
-            # Nearest ripe fruit is the target; its own distance drives the guidance.
-            result.target = min(ripe, key=lambda f: f.distance_cm)
+        # Stay on the locked fruit while it is visible and ripe; otherwise take the nearest ripe one.
+        result.target = select_target(fruits, self.locked_track)
+        self.locked_track = result.target.track_id if result.target else None
+        if result.target is not None:
             result.guidance = compute_guidance(
                 result.target.box,
                 result.target.distance_cm,

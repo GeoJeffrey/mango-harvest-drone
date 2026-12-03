@@ -1,5 +1,7 @@
 """Unit tests for the model-free logic: geometry, calibration, tracking, guidance, data split."""
 
+from dataclasses import dataclass
+
 import numpy as np
 import pytest
 
@@ -7,6 +9,7 @@ from mango_harvest.data_split import grouped_split, source_key
 from mango_harvest.depth import DepthCalibration, roi_depth_value
 from mango_harvest.geometry import Box, iou, match_stem
 from mango_harvest.guidance import Command, compute_guidance
+from mango_harvest.targeting import select_target
 from mango_harvest.tracking import DepthTracker
 
 
@@ -145,3 +148,28 @@ def test_naive_split_leaks():
 
 def test_split_is_deterministic():
     assert grouped_split(_toy_dataset(), seed=7) == grouped_split(_toy_dataset(), seed=7)
+
+
+# ---------- targeting ----------
+@dataclass
+class _F:
+    track_id: int
+    is_ripe: bool | None
+    distance_cm: float
+
+
+def test_target_is_nearest_ripe_when_unlocked():
+    fruits = [_F(0, True, 50), _F(1, False, 10), _F(2, True, 30)]
+    assert select_target(fruits, None).track_id == 2
+
+
+def test_target_lock_survives_a_closer_fruit():
+    """Regression: noisy depth must not make the target flicker between fruit."""
+    fruits = [_F(0, True, 31), _F(2, True, 30)]
+    assert select_target(fruits, locked_track=0).track_id == 0
+
+
+def test_target_lock_released_when_track_lost_or_not_ripe():
+    assert select_target([_F(2, True, 30)], locked_track=0).track_id == 2
+    assert select_target([_F(0, False, 10), _F(2, True, 30)], locked_track=0).track_id == 2
+    assert select_target([_F(0, False, 10)], locked_track=0) is None
